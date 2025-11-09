@@ -5,12 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function toPersianNumber(num: number): string {
+export function toPersianNumber(str: string): string {
   const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-  return num.toString().replace(/\d/g, (digit) => persianDigits[parseInt(digit)]);
+  return str.replace(/\d/g, (digit) => persianDigits[parseInt(digit)]);
 }
 
 export function formatPrice(price: number): string {
-  const formatted = price.toLocaleString('fa-IR');
-  return toPersianNumber(Number(formatted.replace(/,/g, ''))) + ' تومان';
+  if (isNaN(price) || price === null || price === undefined) {
+    return '۰ تومان';
+  }
+  const formatted = price.toLocaleString('en-US');
+  return toPersianNumber(formatted) + ' تومان';
 }
